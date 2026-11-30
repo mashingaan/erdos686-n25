@@ -99,12 +99,14 @@ theorem not_k4 (n m : ℕ) :
   -- write the two factors as twice `a` and twice `b`
   obtain ⟨p, hp⟩ : ∃ p : ℤ, X = 2 * p + 1 := ⟨(m : ℤ) + 2, by rw [hX]; ring⟩
   obtain ⟨q, hq⟩ : ∃ q : ℤ, Y = 2 * q + 1 := ⟨(n : ℤ) + 2, by rw [hY]; ring⟩
-  set a : ℤ := 10 * q ^ 2 + 10 * q - 2 * p ^ 2 - 2 * p - 8 with ha
-  set b : ℤ := 10 * q ^ 2 + 10 * q + 2 * p ^ 2 + 2 * p - 8 with hb
-  have hA : 5 * Y ^ 2 - X ^ 2 - 20 = 2 * a := by rw [ha, hp, hq]; ring
-  have hB : 5 * Y ^ 2 + X ^ 2 - 30 = 2 * b := by rw [hb, hp, hq]; ring
-  have hBpos : 0 < 2 * b := by rw [← hB]; nlinarith
-  have hab : a * b = 96 := by nlinarith
+  obtain ⟨a, b, hA, hB⟩ : ∃ a b : ℤ,
+      5 * Y ^ 2 - X ^ 2 - 20 = 2 * a ∧ 5 * Y ^ 2 + X ^ 2 - 30 = 2 * b := by
+    refine ⟨10 * q ^ 2 + 10 * q - 2 * p ^ 2 - 2 * p - 8,
+            10 * q ^ 2 + 10 * q + 2 * p ^ 2 + 2 * p - 8, ?_, ?_⟩
+    · rw [hp, hq]; ring
+    · rw [hp, hq]; ring
+  have hBpos : 0 < 5 * Y ^ 2 + X ^ 2 - 30 := by nlinarith
+  have hab : a * b = 96 := by rw [hA, hB] at hfac; nlinarith
   have hbpos : 0 < b := by nlinarith
   have hapos : 0 < a := by nlinarith
   have hale : a ≤ b := by nlinarith
