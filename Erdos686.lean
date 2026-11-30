@@ -102,7 +102,7 @@ theorem not_k4 (n m : ℕ) :
   obtain ⟨a, b, hA, hB⟩ : ∃ a b : ℤ,
       5 * Y ^ 2 - X ^ 2 - 20 = 2 * a ∧ 5 * Y ^ 2 + X ^ 2 - 30 = 2 * b := by
     refine ⟨10 * q ^ 2 + 10 * q - 2 * p ^ 2 - 2 * p - 8,
-            10 * q ^ 2 + 10 * q + 2 * p ^ 2 + 2 * p - 8, ?_, ?_⟩
+            10 * q ^ 2 + 10 * q + 2 * p ^ 2 + 2 * p - 12, ?_, ?_⟩
     · rw [hp, hq]; ring_nf
     · rw [hp, hq]; ring_nf
   have hBpos : 0 < 5 * Y ^ 2 + X ^ 2 - 30 := by nlinarith
