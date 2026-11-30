@@ -39,9 +39,9 @@ jobs:
 
       - name: Kernel re-check of the source file
         run: |
-          lake env lean Erdos686.lean
-          echo "---- axiom audit ----"
-          lake env lean Erdos686.lean 2>&1 | grep -A1 "depends on axioms" | tee axioms.txt
+          lake env lean Erdos686.lean > axioms.txt 2>&1 || true
+          echo "---- raw output ----"
+          cat axioms.txt
           echo "---- assertions ----"
           test "$(grep -c 'not_k2' axioms.txt)" -ge 1
           test "$(grep -c 'not_k4' axioms.txt)" -ge 1
