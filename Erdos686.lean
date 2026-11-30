@@ -138,4 +138,6 @@ theorem not_k4 (n m : ℕ) :
 
 end Erdos686
 
--- Axiom audit: neither theorem may depend on sorryAx.`n#print axioms Erdos686.not_k2`n#print axioms Erdos686.not_k4
+-- Axiom audit: neither theorem may depend on `sorryAx`.
+#print axioms Erdos686.not_k2
+#print axioms Erdos686.not_k4
